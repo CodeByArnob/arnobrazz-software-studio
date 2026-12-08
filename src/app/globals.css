@@ -1,0 +1,340 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-subtle: var(--bg-subtle);
+  --color-frame: var(--bg-frame);
+
+  --color-ink: var(--ink-primary);
+  --color-ink-bright: var(--ink-bright);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-inverse: var(--ink-inverse);
+
+  --color-border: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  --color-accent: var(--accent-primary);
+  --color-accent-hover: var(--accent-primary-hover);
+  --color-accent-ink: var(--accent-ink);
+
+  --color-status-released: var(--status-released);
+  --color-status-released-bg: var(--status-released-bg);
+  --color-status-beta: var(--status-beta);
+  --color-status-beta-bg: var(--status-beta-bg);
+  --color-status-dev: var(--status-dev);
+  --color-status-dev-bg: var(--status-dev-bg);
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+  }
+
+  body {
+    background-color: transparent;
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--accent-primary);
+    color: var(--accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* ==========================================================================
+   iOS 26 LIQUID GLASS AMBIENT OPTICAL STAGE & REFRACTIVE MATERIALS
+   ========================================================================== */
+
+@keyframes liquid-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.06);
+  }
+}
+
+@keyframes liquid-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-4%, -3%, 0) scale(1.05);
+  }
+}
+
+.liquid-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+  background-color: var(--bg-canvas);
+}
+
+.liquid-stage-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--ambient-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ambient-grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 50%, transparent 100%);
+}
+
+/* Pre-diffused radial gradients eliminate heavy runtime Gaussian blur passes during scroll */
+.liquid-orb-1 {
+  position: absolute;
+  top: -18%;
+  left: -12%;
+  width: 68vw;
+  height: 66vh;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at center,
+    var(--ambient-orb-1) 0%,
+    color-mix(in srgb, var(--ambient-orb-1) 45%, transparent) 38%,
+    transparent 72%
+  );
+  animation: liquid-drift-a 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.liquid-orb-2 {
+  position: absolute;
+  top: 4%;
+  right: -14%;
+  width: 64vw;
+  height: 66vh;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at center,
+    var(--ambient-orb-2) 0%,
+    color-mix(in srgb, var(--ambient-orb-2) 45%, transparent) 38%,
+    transparent 72%
+  );
+  animation: liquid-drift-b 30s ease-in-out infinite;
+  will-change: transform;
+}
+
+.liquid-orb-3 {
+  position: absolute;
+  bottom: -20%;
+  left: 14%;
+  width: 72vw;
+  height: 64vh;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at center,
+    var(--ambient-orb-3) 0%,
+    color-mix(in srgb, var(--ambient-orb-3) 42%, transparent) 40%,
+    transparent 74%
+  );
+  animation: liquid-drift-a 34s ease-in-out infinite reverse;
+  will-change: transform;
+}
+
+.liquid-orb-4 {
+  position: absolute;
+  top: 40%;
+  left: 38%;
+  width: 52vw;
+  height: 52vh;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at center,
+    var(--ambient-orb-4) 0%,
+    color-mix(in srgb, var(--ambient-orb-4) 40%, transparent) 40%,
+    transparent 72%
+  );
+  animation: liquid-drift-b 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Refractive Optical Specular Glass Cards (GPU-friendly compositing) */
+.liquid-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px) saturate(155%);
+  -webkit-backdrop-filter: blur(12px) saturate(155%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    var(--glass-specular),
+    0 0 0 1px var(--glass-outer-ring),
+    var(--glass-shadow);
+  transition:
+    border-color 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out);
+}
+
+.liquid-glass-elevated {
+  background: var(--glass-bg-elevated);
+  backdrop-filter: blur(18px) saturate(175%);
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    var(--glass-specular),
+    0 0 0 1px var(--glass-outer-ring),
+    var(--glass-shadow);
+  transition:
+    border-color 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out);
+}
+
+.liquid-glass-subtle {
+  background: var(--glass-bg-subtle);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular);
+  transition:
+    border-color 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out);
+}
+
+.liquid-glass-subtle:hover {
+  border-color: color-mix(in srgb, var(--ink-bright) 18%, transparent);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    0 4px 14px -6px rgba(0, 0, 0, 0.22);
+}
+
+.liquid-glass-capsule {
+  background: var(--glass-bg-subtle);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    var(--glass-specular),
+    0 0 0 1px var(--glass-outer-ring),
+    inset 0 -2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.liquid-glass-pill-active {
+  background: var(--glass-bg-elevated);
+  border: 1px solid color-mix(in srgb, var(--ink-bright) 16%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.12),
+    0 6px 18px -6px rgba(0, 0, 0, 0.28);
+}
+
+.liquid-glass-nav {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--glass-nav-bg) 94%, white 6%),
+    var(--glass-nav-bg)
+  );
+  backdrop-filter: blur(24px) saturate(185%);
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(183, 171, 152, 0.1),
+    0 10px 34px -14px rgba(0, 0, 0, 0.3);
+}
+
+/* Pointer-Reactive Spotlight Surface Glaze */
+.spotlight-surface {
+  position: relative;
+}
+
+.spotlight-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.28s var(--ease-out);
+  background: radial-gradient(
+    480px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in srgb, var(--accent-primary) 11%, rgba(255, 255, 255, 0.08)),
+    transparent 62%
+  );
+}
+
+.spotlight-surface:hover::after {
+  opacity: 1;
+}
+
+/* Signature Horizontal Clip-Path Band Reveal */
+.band-reveal-layer {
+  clip-path: inset(50% 0 50% 0);
+  transition: clip-path 0.38s var(--ease-band);
+}
+
+.group:hover .band-reveal-layer,
+.group:focus-visible .band-reveal-layer,
+.band-reveal-active .band-reveal-layer {
+  clip-path: inset(0% 0 0% 0);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Disable transitions cleanly during Dark/Light switch so text & glass gradients snap together */
+html.theme-snap *,
+html.theme-snap *::before,
+html.theme-snap *::after {
+  transition: none !important;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass,
+  .liquid-glass-elevated,
+  .liquid-glass-subtle,
+  .liquid-glass-capsule,
+  .liquid-glass-pill-active,
+  .liquid-glass-nav {
+    background: var(--bg-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-orb-1,
+  .liquid-orb-2,
+  .liquid-orb-3,
+  .liquid-orb-4 {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

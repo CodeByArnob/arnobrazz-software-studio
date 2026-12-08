@@ -1,0 +1,138 @@
+/* ==========================================================================
+   ARNOBRAZZ SOFTWARE STUDIO | iOS 26 LIQUID GLASS DESIGN TOKENS
+   Deep Optical Refraction · Specular Rim Catch · Light & Dark Systems
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: #0b0b0c;
+  --bg-surface: #141416;
+  --bg-subtle: #1c1c1f;
+  --bg-frame: #131315;
+
+  --ink-primary: #e0d8c9;
+  --ink-bright: #f4efe6;
+  --ink-secondary: #d4cbbd;
+  --ink-muted: #b0a799;
+  --ink-inverse: #0b0b0c;
+
+  --border-subtle: rgba(244, 239, 230, 0.14);
+  --border-strong: #d8cfc0;
+
+  --accent-primary: #eb5939;
+  --accent-primary-hover: #f36d4f;
+  --accent-ink: #0b0b0c;
+
+  --status-released: #4ade80;
+  --status-released-bg: rgba(74, 222, 128, 0.14);
+  --status-beta: #fbbf24;
+  --status-beta-bg: rgba(251, 191, 36, 0.14);
+  --status-dev: #60a5fa;
+  --status-dev-bg: rgba(96, 165, 250, 0.14);
+
+  /* iOS 26 Liquid Glass Optical Material (Dark) */
+  --glass-bg: linear-gradient(
+    145deg,
+    rgba(40, 39, 43, 0.62) 0%,
+    rgba(22, 22, 24, 0.56) 55%,
+    rgba(30, 29, 32, 0.62) 100%
+  );
+  --glass-bg-elevated: linear-gradient(
+    145deg,
+    rgba(48, 46, 50, 0.72) 0%,
+    rgba(24, 24, 26, 0.66) 55%,
+    rgba(36, 34, 38, 0.74) 100%
+  );
+  --glass-bg-subtle: linear-gradient(
+    135deg,
+    rgba(36, 35, 38, 0.5) 0%,
+    rgba(20, 20, 22, 0.44) 100%
+  );
+  --glass-border: rgba(255, 250, 242, 0.19);
+  --glass-outer-ring: rgba(0, 0, 0, 0.52);
+  --glass-specular:
+    inset 0 1.5px 0 rgba(255, 252, 246, 0.28),
+    inset 1px 0 0 rgba(255, 252, 246, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+  --glass-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.35),
+    0 24px 64px -20px rgba(0, 0, 0, 0.8);
+  --glass-nav-bg: rgba(16, 16, 18, 0.62);
+
+  /* Multi-Plane Optical Ambient Lighting (Dark) */
+  --ambient-orb-1: rgba(235, 89, 57, 0.2);
+  --ambient-orb-2: rgba(120, 148, 178, 0.16);
+  --ambient-orb-3: rgba(212, 182, 138, 0.14);
+  --ambient-orb-4: rgba(235, 89, 57, 0.11);
+  --ambient-grid-line: rgba(244, 239, 230, 0.04);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-band: cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-canvas: #ece8df;
+  --bg-surface: #ffffff;
+  --bg-subtle: #e4dfd4;
+  --bg-frame: #dcd6c9;
+
+  --ink-primary: #22201d;
+  --ink-bright: #121211;
+  --ink-secondary: #2e2c28;
+  --ink-muted: #47423a;
+  --ink-inverse: #ffffff;
+
+  --border-subtle: rgba(20, 20, 19, 0.12);
+  --border-strong: #141413;
+
+  --accent-primary: #c93218;
+  --accent-primary-hover: #a82712;
+  --accent-ink: #ffffff;
+
+  --status-released: #166534;
+  --status-released-bg: rgba(22, 101, 52, 0.11);
+  --status-beta: #92400e;
+  --status-beta-bg: rgba(146, 64, 14, 0.12);
+  --status-dev: #1d4ed8;
+  --status-dev-bg: rgba(29, 78, 216, 0.11);
+
+  /* iOS 26 Liquid Glass Optical Material (Light) */
+  --glass-bg: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.74) 0%,
+    rgba(250, 248, 244, 0.56) 55%,
+    rgba(255, 255, 255, 0.68) 100%
+  );
+  --glass-bg-elevated: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(252, 250, 246, 0.7) 55%,
+    rgba(255, 255, 255, 0.82) 100%
+  );
+  --glass-bg-subtle: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(248, 245, 239, 0.42) 100%
+  );
+  --glass-border: rgba(255, 255, 255, 0.92);
+  --glass-outer-ring: rgba(20, 20, 19, 0.08);
+  --glass-specular:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    inset 1px 0 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 rgba(20, 20, 19, 0.05);
+  --glass-shadow:
+    0 2px 10px rgba(20, 20, 19, 0.045),
+    0 20px 52px -18px rgba(20, 20, 19, 0.14);
+  --glass-nav-bg: rgba(247, 244, 238, 0.68);
+
+  /* Multi-Plane Optical Ambient Lighting (Light) */
+  --ambient-orb-1: rgba(201, 50, 24, 0.15);
+  --ambient-orb-2: rgba(120, 152, 184, 0.22);
+  --ambient-orb-3: rgba(214, 184, 136, 0.36);
+  --ambient-orb-4: rgba(235, 136, 102, 0.14);
+  --ambient-grid-line: rgba(20, 20, 19, 0.04);
+}
