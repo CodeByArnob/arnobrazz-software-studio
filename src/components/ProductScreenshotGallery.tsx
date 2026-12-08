@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { ProductScreenshot } from "@/data/products";
 import { useSoundEngine } from "@/components/SoundEngine";
+import { assetUrl } from "@/lib/site";
 
 interface ProductScreenshotGalleryProps {
   productName: string;
@@ -111,7 +112,7 @@ export function ProductScreenshotGallery({
 
                 {/* Edge-to-Edge Genuine App Capture */}
                 <Image
-                  src={current.src}
+                  src={assetUrl(current.src)}
                   alt={current.alt}
                   width={current.width}
                   height={current.height}
@@ -155,7 +156,7 @@ export function ProductScreenshotGallery({
                         } translate-x-3 rotate-[4deg]`}
                       >
                         <Image
-                          src={nextShot.src}
+                          src={assetUrl(nextShot.src)}
                           alt={nextShot.alt}
                           width={nextShot.width}
                           height={nextShot.height}
@@ -173,7 +174,7 @@ export function ProductScreenshotGallery({
                     }`}
                   >
                     <Image
-                      src={current.src}
+                      src={assetUrl(current.src)}
                       alt={current.alt}
                       width={current.width}
                       height={current.height}

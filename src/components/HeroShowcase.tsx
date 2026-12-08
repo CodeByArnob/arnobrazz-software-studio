@@ -9,6 +9,7 @@ import { FLAGSHIP_PRODUCTS } from "@/data/products";
 import { ProductIcon } from "@/components/ProductIcon";
 import { StatusBadge } from "@/components/StatusBadge";
 import { useSoundEngine } from "@/components/SoundEngine";
+import { assetUrl } from "@/lib/site";
 
 const SPOTLIGHT_SLUGS = [
   "ponjika",
@@ -147,7 +148,7 @@ export function HeroShowcase() {
               </div>
 
               <Image
-                src={primaryShot.src}
+                src={assetUrl(primaryShot.src)}
                 alt={primaryShot.alt}
                 width={primaryShot.width}
                 height={primaryShot.height}
@@ -183,7 +184,7 @@ export function HeroShowcase() {
                     className="hidden w-[160px] overflow-hidden rounded-[22px] border border-white/15 bg-black p-1 shadow-2xl sm:block"
                   >
                     <Image
-                      src={secondaryShot.src}
+                      src={assetUrl(secondaryShot.src)}
                       alt={secondaryShot.alt}
                       width={secondaryShot.width}
                       height={secondaryShot.height}
@@ -201,7 +202,7 @@ export function HeroShowcase() {
                     className="relative z-10 w-[190px] overflow-hidden rounded-[26px] border border-white/25 bg-black p-1.5 shadow-2xl sm:-ml-24 sm:w-[212px]"
                   >
                     <Image
-                      src={primaryShot.src}
+                      src={assetUrl(primaryShot.src)}
                       alt={primaryShot.alt}
                       width={primaryShot.width}
                       height={primaryShot.height}

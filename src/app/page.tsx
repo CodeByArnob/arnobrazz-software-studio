@@ -28,6 +28,7 @@ import {
 import { BandRevealRow } from "@/components/EditorialMotion";
 import { ProductShowcaseCard } from "@/components/ProductShowcaseCard";
 import { StatusBadge } from "@/components/StatusBadge";
+import { assetUrl } from "@/lib/site";
 
 export default function HomePage() {
   return (
@@ -363,7 +364,7 @@ export default function HomePage() {
           <div className="flex items-center gap-4 lg:col-span-4 lg:justify-end">
             <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-border bg-subtle sm:h-28 sm:w-28">
               <Image
-                src="/images/arnob-portrait.jpg"
+                src={assetUrl("/images/arnob-portrait.jpg")}
                 alt="Arnob, Founder of Arnobrazz Software Studio"
                 fill
                 sizes="112px"

@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { FLAGSHIP_PRODUCTS } from "@/data/products";
 import { SITE_URL } from "@/lib/site";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",

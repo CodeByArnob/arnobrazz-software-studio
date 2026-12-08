@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Layers, Tv } from "lucide-react";
+import { assetUrl } from "@/lib/site";
 
 export function ProductIcon({
   name,
@@ -21,7 +22,7 @@ export function ProductIcon({
         style={{ width: size, height: size }}
       >
         <Image
-          src={iconPath}
+          src={assetUrl(iconPath)}
           alt={`${name} icon`}
           width={size}
           height={size}

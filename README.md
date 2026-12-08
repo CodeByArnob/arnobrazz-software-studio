@@ -62,6 +62,12 @@ No secret API keys or backend database environment variables are required to bui
 NEXT_PUBLIC_SITE_URL=https://arnobrazz.vercel.app
 ```
 
+## Deploying to GitHub Pages
+
+This repository includes `.github/workflows/deploy-pages.yml`, which automatically builds a static export (`GITHUB_PAGES=true`) with `/arnobrazz-software-studio` base-path asset prefixing and deploys `./out` on every push to `main`:
+
+- **GitHub Pages URL:** `https://codebyarnob.github.io/arnobrazz-software-studio/`
+
 ## Deploying to Vercel
 
 1. Push this repository (`main` branch) to `https://github.com/CodeByArnob/arnobrazz-software-studio`.

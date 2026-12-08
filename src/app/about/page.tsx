@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { FLAGSHIP_PRODUCTS } from "@/data/products";
 import { STUDIO_CONTACT, STUDIO_PRINCIPLES } from "@/data/studio";
 import { BandRevealRow } from "@/components/EditorialMotion";
+import { assetUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Studio",
@@ -53,7 +54,7 @@ export default function AboutPage() {
           <div className="liquid-glass-elevated flex items-center gap-4 rounded-2xl p-5">
             <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-border bg-subtle">
               <Image
-                src="/images/arnob-portrait.jpg"
+                src={assetUrl("/images/arnob-portrait.jpg")}
                 alt="Arnob, Founder of Arnobrazz Software Studio"
                 fill
                 sizes="96px"

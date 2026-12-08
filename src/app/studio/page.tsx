@@ -1,5 +1,10 @@
-import { redirect } from "next/navigation";
+import type { Metadata } from "next";
+import { ClientRedirect } from "@/components/ClientRedirect";
+
+export const metadata: Metadata = {
+  title: "About Arnobrazz Software Studio",
+};
 
 export default function StudioRedirectPage() {
-  redirect("/about");
+  return <ClientRedirect to="/about" label="About Arnobrazz Software Studio" />;
 }
